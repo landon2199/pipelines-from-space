@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "Pipelines from Space: satellite greenness along every Texas pipeline"
+abstract: >-
+  Every Texas Railroad Commission pipeline cut into 1 km segments; the greenness (NDVI) of land within 50 m of the
+  pipe compared with matched land 500 to 1,000 m away in every spring 2008-2026 (Landsat and Sentinel-2, Google Earth
+  Engine), with intervals that resample whole pipeline systems, and tests at PHMSA-reported spill sites.
+  A student project for GEOG 392/676 GIS Programming, Texas A&M University, fall 2026.
+type: software
+authors:
+  - family-names: Melesky
+    given-names: Landon
+    affiliation: "Department of Geography, Texas A&M University"
+  - name: "GEOG 392/676 Group 10, Texas A&M University"
+repository-code: "https://github.com/landon2199/pipelines-from-space"
+license: MIT
+date-released: "2026-12-10"
+keywords:
+  - remote sensing
+  - pipelines
+  - NDVI
+  - Sentinel-2
+  - Landsat
+  - Google Earth Engine
+  - Texas
+  - GIS

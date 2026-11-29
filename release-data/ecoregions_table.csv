@@ -1,0 +1,13 @@
+ecoregion,pct_less,pct_lo95,pct_hi95,segments,ground_km
+Arizona/New Mexico Mountains,,,,,
+Central Great Plains,0.78,0.55,1.03,15695,12468.72
+Chihuahuan Deserts,4.19,3.53,4.93,25242,16616.23
+Cross Timbers,1.1,0.67,1.65,21371,16042.88
+East Central Texas Plains,1.27,1.02,1.54,26126,19508.08
+Edwards Plateau,3.93,3.29,4.77,20079,14288.19
+High Plains,1.51,1.27,1.74,37856,28240.42
+South Central Plains,2.14,1.91,2.36,28240,19858.66
+Southern Texas Plains,5.48,4.78,6.21,31480,21313.15
+Southwestern Tablelands,1.46,1.14,1.8,18323,14059.38
+Texas Blackland Prairies,0.75,0.46,1.1,15256,11518.45
+Western Gulf Coastal Plain,1.23,1.01,1.48,53321,29291.18

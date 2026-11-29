@@ -1,0 +1,6 @@
+model,roc_auc,avg_precision
+Logistic regression,0.718,0.03
+Naive Bayes,0.696,0.02
+KNN (scaled),0.622,0.019
+Random forest,0.705,0.024
+Baseline (no skill),0.5,0.007

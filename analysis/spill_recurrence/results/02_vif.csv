@@ -1,0 +1,13 @@
+,VIF
+prior_5km,8.7
+prior_10km,7.2
+prior_cor_5km,6.1
+prior_cor_10km,5.6
+prior_1km,3.6
+prior_cor_1km,3.4
+PIPE_DIAMETER,1.4
+pipe_age,1.3
+PIPE_SMYS,1.3
+PIPE_WALL_THICKNESS,1.2
+log_depth_cover,1.1
+op_prior_cor,1.1

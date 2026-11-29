@@ -1,0 +1,7 @@
+rule (2010-2018 history),incidents_2019_2026,of,share_of_incidents,share_of_pipe_km,PAI
+same piece spilled before,0,92,0.0,0.0001,0.0
+same line spilled before,0,92,0.0,0.0024,0.0
+same T-4 system spilled before,63,92,0.685,0.3031,2.3
+earlier incident within 1 km,0,92,0.0,0.0016,0.0
+earlier incident within 5 km,4,92,0.043,0.0213,2.0
+earlier incident within 10 km,8,92,0.087,0.0691,1.3

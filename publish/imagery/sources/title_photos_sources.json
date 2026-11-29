@@ -1,0 +1,83 @@
+{
+ "marsh": {
+  "kind": "wetland",
+  "ecoregion": "34_western_gulf_coastal_plain",
+  "center_segment": "039-002085-34-0-1",
+  "center_epsg6579": [
+   1971501.5891201496,
+   7241237.176993597
+  ],
+  "center_lonlat": [
+   -95.1432,
+   29.1976
+  ],
+  "width_m": 3000,
+  "height_m": 4378,
+  "naip_images": [
+   "m_2909555_ne_15_060_20220914",
+   "m_2909555_se_15_060_20220914",
+   "m_2909556_nw_15_060_20220914",
+   "m_2909556_sw_15_060_20220914"
+  ],
+  "naip_dates": [
+   "2022-09-14"
+  ],
+  "bands": "color-infrared: near-infrared, red, green as red, green, blue; stretch 20-235",
+  "mapped_lines_in_view": 3,
+  "score": -0.0189827429609447
+ },
+ "canyon": {
+  "kind": "canyon",
+  "ecoregion": "26_southwestern_tablelands",
+  "center_segment": "081-000396-26-1-0",
+  "center_epsg6579": [
+   1434639.4457007784,
+   7538631.644848069
+  ],
+  "center_lonlat": [
+   -100.6929,
+   31.9662
+  ],
+  "width_m": 3000,
+  "height_m": 4378,
+  "naip_images": [
+   "m_3110003_ne_14_060_20220725",
+   "m_3110003_nw_14_060_20220805"
+  ],
+  "naip_dates": [
+   "2022-07-25",
+   "2022-08-05"
+  ],
+  "bands": "color-infrared: near-infrared, red, green as red, green, blue; stretch 20-235",
+  "mapped_lines_in_view": 16,
+  "score": 201.0
+ },
+ "oilfield": {
+  "kind": "oilfield",
+  "ecoregion": "24_chihuahuan_deserts",
+  "center_segment": "475-004927-24-0-0",
+  "center_epsg6579": [
+   1216383.721373252,
+   7503047.847137002
+  ],
+  "center_lonlat": [
+   -102.9957,
+   31.6133
+  ],
+  "width_m": 3000,
+  "height_m": 4378,
+  "naip_images": [
+   "m_3110217_sw_13_060_20220927",
+   "m_3110225_nw_13_060_20220927",
+   "m_3110324_se_13_060_20220518",
+   "m_3110332_ne_13_060_20220518"
+  ],
+  "naip_dates": [
+   "2022-05-18",
+   "2022-09-27"
+  ],
+  "bands": "color-infrared: near-infrared, red, green as red, green, blue; stretch 20-235",
+  "mapped_lines_in_view": 164,
+  "score": 102.0
+ }
+}

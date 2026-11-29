@@ -1,0 +1,30 @@
+,rf_impurity_importance
+log_density5,0.37112037864027886
+diameter,0.1279799107356693
+past_same_system,0.10243094725871733
+log_piece_m,0.05809764630510409
+past_10km,0.04272162084532376
+past_cor_1km,0.02449784340544073
+past_5km,0.023325928771971278
+recent3_5km,0.021673630851825727
+"cgroup_Crude oil, transmission",0.020028819604686325
+past_same_line,0.018578329756287176
+interstate_type_Interstate,0.017209000738113395
+interstate_type_Intrastate,0.015886347505553507
+cgroup_HVL,0.015507961988431093
+cgroup_Refined product,0.015033839648126414
+ecoregion_Central Great Plains,0.01316090996667349
+ecoregion_South Central Plains,0.013097924282778513
+ecoregion_Western Gulf Coastal Plain,0.01289766374660378
+past_1km,0.012851327423748811
+ecoregion_Texas Blackland Prairies,0.010845419269693152
+ecoregion_High Plains,0.010459464366714225
+ecoregion_Southwestern Tablelands,0.009245345859205783
+"cgroup_Crude oil, gathering",0.008740543049874818
+ecoregion_Chihuahuan Deserts,0.007274821600130371
+ecoregion_Cross Timbers,0.006211392744245353
+ecoregion_East Central Texas Plains,0.00608164840450473
+ecoregion_Southern Texas Plains,0.005104244201594763
+past_same_piece,0.00414292056589759
+cgroup_CO2 or ammonia,0.0033724920975458854
+ecoregion_Edwards Plateau,0.00242167636525973

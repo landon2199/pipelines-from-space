@@ -1,0 +1,63 @@
+{
+ "measured": {
+  "segment_id": "137-000198-30-0-8",
+  "center_epsg6579": [
+   1501562.344442727,
+   7333959.9837241545
+  ],
+  "width_m": 2600,
+  "naip_images": [
+   "m_3009949_sw_14_060_20220611",
+   "m_3009957_nw_14_060_20220611",
+   "m_3010056_se_14_060_20220611",
+   "m_3010064_ne_14_060_20220611"
+  ],
+  "naip_dates": [
+   "2022-06-11"
+  ],
+  "drawn": "brown line = mapped RRC line; brown band = 0-50 m zone; teal = 500-1,000 m comparison land (rings layer)"
+ },
+ "short": {
+  "line_uid": "091-000011",
+  "line_km": 2.4627758830797752,
+  "pieces_m": [
+   1000.0,
+   1000.0,
+   462.8
+  ],
+  "segment_ids": [
+   "091-000011-30-0-0",
+   "091-000011-30-0-1",
+   "091-000011-30-0-2"
+  ],
+  "center_epsg6579": [
+   1664356.100659377,
+   7295742.529356243
+  ],
+  "width_m": 4004.0927707749333,
+  "naip_images": [
+   "m_2909814_se_14_060_20220607",
+   "m_2909814_sw_14_060_20220607"
+  ],
+  "naip_dates": [
+   "2022-06-07"
+  ],
+  "drawn": "brown = 1 km pieces; white = last piece, under 1 km; black ticks = cuts; thin white = other mapped lines"
+ },
+ "crowded": {
+  "segment_id": "371-000320-24-0-0",
+  "center_epsg6579": [
+   1206074.4353133056,
+   7466397.025820028
+  ],
+  "width_m": 2000,
+  "naip_images": [
+   "m_3110348_sw_13_060_20220518"
+  ],
+  "naip_dates": [
+   "2022-05-18"
+  ],
+  "other_lines_within_500m": 203,
+  "drawn": "brown = every mapped RRC line in view"
+ }
+}

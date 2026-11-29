@@ -1,0 +1,27 @@
+,rf_impurity_importance
+log_density5,0.3687797887827594
+log_piece_m,0.17086913032314008
+diameter,0.1452780152141233
+past_same_system,0.07759073965290064
+past_1km,0.028671035102779963
+ecoregion_Western Gulf Coastal Plain,0.019673845388415764
+past_10km,0.0162292489929439
+interstate_type_Intrastate,0.01617056227535744
+past_5km,0.015787315870951668
+interstate_type_Interstate,0.015700165594394792
+cgroup_Gas transmission,0.01516929327610281
+ecoregion_High Plains,0.015117456606088254
+cgroup_Gas gathering,0.01492076966544842
+ecoregion_East Central Texas Plains,0.012137898034135317
+ecoregion_Chihuahuan Deserts,0.01167289935110324
+recent3_5km,0.011034092405059743
+ecoregion_South Central Plains,0.009812725177297164
+past_same_line,0.008853568286261637
+ecoregion_Texas Blackland Prairies,0.007312558574192275
+ecoregion_Cross Timbers,0.005284977105643573
+ecoregion_Southern Texas Plains,0.004925462142207076
+ecoregion_Edwards Plateau,0.004570779841043347
+past_cor_1km,0.0026726119614462157
+ecoregion_Southwestern Tablelands,0.0010366496302534895
+ecoregion_Central Great Plains,0.0007284107459504956
+past_same_piece,0.0

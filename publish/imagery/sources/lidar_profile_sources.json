@@ -1,0 +1,25 @@
+{
+ "segment": "373-000942-35-0-11",
+ "source": "USGS 3DEP lidar via Microsoft Planetary Computer",
+ "dsm_items": [
+  "USGS_LPC_TX_Neches_B2_2016_LAS_2018-dsm-2m-9-5",
+  "USGS_LPC_TX_Neches_B2_2016_LAS_2018-dsm-2m-8-5"
+ ],
+ "dtm_items": [
+  "USGS_LPC_TX_Neches_B2_2016_LAS_2018-dtm_native-2m-9-5",
+  "USGS_LPC_TX_Neches_B2_2016_LAS_2018-dtm_native-2m-8-5"
+ ],
+ "crs": "EPSG:26915 (NAD83 / UTM 15N)",
+ "res_m": [
+  2.0,
+  2.0
+ ],
+ "transects": 15,
+ "transect_step_m": 10,
+ "transects_along_m": [
+  -390,
+  -250
+ ],
+ "sample_step_m": 2,
+ "summary": "median over transects of DSM minus DTM"
+}

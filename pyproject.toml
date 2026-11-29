@@ -1,0 +1,19 @@
+[project]
+name = "pipelines-from-space"
+version = "1.0.0"
+description = "Satellite remote sensing of vegetation along Texas pipelines, 2008-2026"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["*.ipynb", "legacy-2025", "audit/freeze"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+# E402: scripts add the repository to sys.path before importing project modules.
+# E501: a few long strings (SQL, report sentences) stay on one line.
+# E741, E731, E712, F841: style points in analysis scripts, left as written (E712 compares pandas columns).
+ignore = ["E402", "E501", "E712", "E731", "E741", "F841"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

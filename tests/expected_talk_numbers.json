@@ -1,0 +1,141 @@
+{
+ "d50": {
+  "texas": {
+   "n_segments": 292989,
+   "gap": -0.006319887625901077,
+   "comparison": 0.35809024880399126,
+   "percent": 1.7648868258795871
+  },
+  "lone": {
+   "n_segments": 136365,
+   "gap": -0.004735183668328724,
+   "comparison": 0.3577247323893943,
+   "percent": 1.3236947964711403
+  },
+  "shared": {
+   "n_segments": 156624,
+   "gap": -0.010071713842625233,
+   "comparison": 0.3588712222443469,
+   "percent": 2.8064980467471536
+  }
+ },
+ "h4a": {
+  "n": 33,
+  "slope": -0.021229841123559284,
+  "hc3_se": 0.019364636991372433,
+  "df": 26
+ },
+ "rows": {
+  "h2": {
+   "Sentinel-2 NDVI E1": {
+    "n": 11.0,
+    "mean": -0.075340323932171,
+    "t_p": 0.0037198618327642,
+    "exchange_p": 0.0006
+   },
+   "Sentinel-2 NDVI E2": {
+    "n": 8.0,
+    "mean": -0.0351945002839899,
+    "t_p": 0.089268099506384,
+    "exchange_p": 0.0688
+   },
+   "Landsat NDVI E1": {
+    "n": 19.0,
+    "mean": -0.0737263200297439,
+    "t_p": 0.0010352142359275,
+    "exchange_p": 0.0001
+   },
+   "Landsat NDVI E2": {
+    "n": 16.0,
+    "mean": -0.0504471233110986,
+    "t_p": 0.0007230784335623,
+    "exchange_p": 0.0007
+   }
+  },
+  "h3": {
+   "Sentinel-2 NDVI": {
+    "n": 15.0,
+    "mean_slope": 0.0614927725158539,
+    "t_p": 0.0131427518395087,
+    "randomization_p": 0.0031,
+    "holm_p_of_6": 0.0394282555185261
+   },
+   "Sentinel-2 NDMI": {
+    "n": 15.0,
+    "mean_slope": -0.0010196768971483,
+    "t_p": 0.5220692784610175,
+    "randomization_p": 0.5247,
+    "holm_p_of_6": 0.5220692784610175
+   },
+   "Sentinel-2 NDRE": {
+    "n": 15.0,
+    "mean_slope": 0.0417022466358857,
+    "t_p": 0.0069426741865263,
+    "randomization_p": 0.001,
+    "holm_p_of_6": 0.0277706967461052
+   },
+   "Landsat NDVI": {
+    "n": 29.0,
+    "mean_slope": 0.0705507099587031,
+    "t_p": 0.0004536158625233,
+    "randomization_p": 0.0001,
+    "holm_p_of_6": 0.0027216951751398
+   },
+   "Landsat NDMI": {
+    "n": 29.0,
+    "mean_slope": 0.0223718460134226,
+    "t_p": 0.0713705487151538,
+    "randomization_p": 0.0501,
+    "holm_p_of_6": 0.1427410974303076
+   },
+   "Landsat SAVI": {
+    "n": 29.0,
+    "mean_slope": 0.0391916523074287,
+    "t_p": 0.0015642207456095,
+    "randomization_p": 0.0001,
+    "holm_p_of_6": 0.0078211037280475
+   }
+  },
+  "h5": {
+   "primary": {
+    "n_pos": 10.0,
+    "n_neg": 61797.0,
+    "auc": 0.6495282942537663,
+    "p": 0.0463953604639536,
+    "lo95": 0.4535237545688341,
+    "hi95": 0.8272915307431287,
+    "p_holm": null
+   },
+   "(a) M2 beats M1": {
+    "n_pos": 10.0,
+    "n_neg": 61797.0,
+    "auc": 0.1034273508422738,
+    "p": 0.1691830816918308,
+    "lo95": -0.13447741893829,
+    "hi95": 0.3218563928025079,
+    "p_holm": 0.1691830816918308
+   }
+  }
+ },
+ "interval": {
+  "n_segments": 292989,
+  "n_permit_clusters": 3633,
+  "draws": 2000,
+  "lo": 1.6058839974106427,
+  "hi": 1.9419856689465758
+ },
+ "_meaning": "PRE-FIX values: the results as they stood on Oct 22, 2026, when the talk numbers were fixed. '_pre_fix_oct22' keeps the headline numbers as first pinned and --update never changes it; the other blocks are the live pins and each --update adds a line to '_history'.",
+ "_pre_fix_oct22": {
+  "d50_texas_percent": 1.7648868258795871,
+  "d50_lone_percent": 1.3236947964711403,
+  "d50_shared_percent": 2.8064980467471536,
+  "interval_lo": 1.6058839974106427,
+  "interval_hi": 1.9419856689465758,
+  "h4a_slope": -0.02046499834375968,
+  "h4a_hc3_se": 0.020345838107512098
+ },
+ "_history": [
+  "2026-11-07: pinned from projects\\outputs\\results (interval recomputed)",
+  "2026-11-07: pinned from projects\\outputs\\results (interval kept)"
+ ]
+}

@@ -1,0 +1,49 @@
+# Install with:  pip install -r requirements.txt
+# Not installed by this file:
+#   arcpy and arcgis come with ArcGIS Pro (optional ArcGIS steps and publish/storymap/)
+#   pdal: conda install -c conda-forge pdal python-pdal   (publish/storymap/make_scene.py)
+#   samgeo (segment-geospatial) runs in its own environment (geoai/)
+#   anthropic is optional: the ask-the-map dashboard can use Claude as its planner (agent/ai_dashboard.py)
+
+# Core: zones, Earth Engine measurements and the analysis
+earthengine-api
+pandas
+numpy
+geopandas
+pyogrio
+shapely>=2.1  # coverage_simplify (publish/webmap/build_data.py)
+pyproj
+pyarrow
+matplotlib
+scipy
+scikit-learn
+statsmodels
+joblib
+rasterio
+requests
+earthaccess
+netCDF4
+
+# Notebooks
+jupyterlab
+
+# Publishing (GeoParquet, ISO metadata, STAC), the StoryMap figures and lidar, and the discovery tools
+affine
+laspy[lazrs]
+mapclassify
+openpyxl
+pillow
+planetary-computer
+pygeometa
+pypdf
+pystac
+pystac-client
+
+# The agents and the ask-the-map dashboard (agent/)
+duckdb
+mcp
+starlette
+uvicorn
+
+# Tests
+pytest
