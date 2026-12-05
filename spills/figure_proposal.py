@@ -1,8 +1,8 @@
 """Figure 1 of the revised proposal: reported spills on a map of Texas pipelines, and the zone design on real examples.
 
-    python leaks/figure_proposal.py [--segment 147-000014-32-0-1] [--spill S024]
+    python spills/figure_proposal.py [--segment 147-000014-32-0-1] [--spill S024]
 
-(a) Right-of-way spills from PHMSA (outputs/phmsa_texas_accidents.gpkg in this code folder, from leaks/phmsa_texas.py)
+(a) Right-of-way spills from PHMSA (outputs/phmsa_texas_accidents.gpkg in this code folder, from spills/phmsa_texas.py)
     over this year's Railroad Commission lines and the EPA Level III ecoregions (data/statewide).
 (b) The ten 50 m bands and the comparison ring of one sampled segment exactly as built (outputs/zones/sample_v1,
     layer rings_b50), to scale, with the ground the cleaning rule leaves out.

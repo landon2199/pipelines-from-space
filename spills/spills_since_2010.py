@@ -1,4 +1,4 @@
-"""Plan D30: the spill list back to 2010, with the same rules as the Sentinel-2 list (leaks/figure_proposal.py).
+"""Plan D30: the spill list back to 2010, with the same rules as the Sentinel-2 list (spills/figure_proposal.py).
 
 Rules: PHMSA hazardous liquid accidents in Texas, on the right-of-way, crude oil, refined product or biofuel (not
 highly volatile liquids, which evaporate, or CO2), 5 barrels or more, with coordinates. The 83 spills since June 2018

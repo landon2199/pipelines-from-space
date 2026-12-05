@@ -51,7 +51,7 @@ NLCD_GROUPS = {
 # A PHMSA hazardous-liquid spill's commodity -> the Railroad Commission commodity group of a line that can carry it
 # (plan D37 rule 2: a spill is matched only to a line of its own product, never to a natural gas line). Biofuel
 # ("BIOFUEL / ALTERNATIVE FUEL ...", ethanol blends) is one of the three products the spill lists keep
-# (leaks/spills_since_2010.py); it moves in refined products lines (RRC code PRD).
+# (spills/spills_since_2010.py); it moves in refined products lines (RRC code PRD).
 PRODUCT = {
     "CRUDE OIL": "Crude oil",
     "REFINED": "Refined product",

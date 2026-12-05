@@ -1,7 +1,7 @@
 """Plan D32: methane questions at each plume's own resolution, not per 1,000 km.
 
 Every plume gets an uncertainty radius r = sqrt((2 x its pixel size)^2 + (the line's mapped position error)^2):
-  - pixel size: each Carbon Mapper plume's own, read from its image file (leaks/carbonmapper_pixel_size.py; AVIRIS-3
+  - pixel size: each Carbon Mapper plume's own, read from its image file (analysis/carbonmapper_pixel_size.py; AVIRIS-3
     about 4 m, GAO about 4.5 m, AVIRIS-NG about 7 m, Tanager-1 30 m, EMIT about 56 m); 60 m for NASA's EMIT L2B plumes
     and MAPL-EMIT;
   - line error: the Railroad Commission accuracy class of the gas line it is tested against (15.2, 91.4, 152.4 or
@@ -10,7 +10,7 @@ A plume is "on a gas line" when an in-service natural gas line (gathering or tra
 Random spots (5 per plume, within 5 km, inside Texas, each with its plume's pixel size) go through the same steps.
 
   M1, attribution: of the plumes on a gas line, how many have no oil or gas well within r (Railroad Commission well
-      locations, leaks/wells_near_plumes.py) and no large gas facility within 1 km (EPA GHGRP subpart W processing
+      locations, analysis/wells_near_plumes.py) and no large gas facility within 1 km (EPA GHGRP subpart W processing
       plants, transmission compressor stations and storage; plant footprints are hundreds of meters across). Small
       gathering compressors and tank batteries have no public layer, so "no well or plant nearby" is a shortlist,
       not proof. Random line spots in the same well-download tiles give the baseline.
@@ -50,7 +50,7 @@ CRS = 6579
 SAT_PIXEL = 60.0  # EMIT L2B and MAPL-EMIT
 WORST_LINE_M = 304.8  # 'Unknown' accuracy class
 FACILITY_M = 1000.0
-TILE = 0.02  # the well-download tiles (leaks/wells_near_plumes.py)
+TILE = 0.02  # the well-download tiles (analysis/wells_near_plumes.py)
 PIECES = [100, 200, 500]
 DIAMETER_ORDER = [
     "Under 4.5 in",

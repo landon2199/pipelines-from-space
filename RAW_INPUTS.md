@@ -67,8 +67,8 @@ Note: `data\starter\pipelines_central_great_plains.gpkg` (9,293,824 bytes, file 
 
 | Item | Detail |
 |---|---|
-| Source | PHMSA, "Hazardous Liquid Accident Data - January 2010 to present (ZIP)", from PHMSA's accident and incident data page, https://www.phmsa.dot.gov/data-and-statistics/pipeline/distribution-transmission-gathering-lng-and-liquid-accident-and-incident-data (`leaks/phmsa_texas.py` line 12; `leaks/README.md`). PHMSA's site blocks scripts, so the zip was downloaded by hand. |
-| Downloaded | Oct 4, 2026; PHMSA had updated the file Sep 3, 2026 (`leaks/README.md`, "What the data holds"). The file date on the Drive copy is 2026-08-31, which does not match PHMSA's Sep 3 update date. Not confirmed which is right; the README date is the only written record. |
+| Source | PHMSA, "Hazardous Liquid Accident Data - January 2010 to present (ZIP)", from PHMSA's accident and incident data page, https://www.phmsa.dot.gov/data-and-statistics/pipeline/distribution-transmission-gathering-lng-and-liquid-accident-and-incident-data (`spills/phmsa_texas.py` line 12; `spills/README.md`). PHMSA's site blocks scripts, so the zip was downloaded by hand. |
+| Downloaded | Oct 4, 2026; PHMSA had updated the file Sep 3, 2026 (`spills/README.md`, "What the data holds"). The file date on the Drive copy is 2026-08-31, which does not match PHMSA's Sep 3 update date. Not confirmed which is right; the README date is the only written record. |
 | Personal data | The table includes the names of the people who filed each report. The scripts drop those columns. **Do not publish or paste the raw text file.** |
 | Cite as | U.S. Department of Transportation, Pipeline and Hazardous Materials Safety Administration. Hazardous liquid accident data, January 2010 to present (accessed October 4, 2026). |
 
@@ -82,9 +82,9 @@ Note: `data\starter\pipelines_central_great_plains.gpkg` (9,293,824 bytes, file 
 | Item | Detail |
 |---|---|
 | Path | `projects\code (do not edit)\outputs\phmsa_texas_accidents.gpkg` (ignored by Git). |
-| Made by | `leaks/phmsa_texas.py` from the text file above: onshore Texas accidents with coordinates (2,456 of 6,009 per `leaks/README.md`), names dropped. File date 2026-10-04. |
-| Read by | `analysis/h5_stage1_population.py` (`PHMSA`), `analysis/h5_stage2_test.py` (`PHMSA`), `leaks/spills_since_2010.py`. |
-| Origin | Found Nov 28, 2026: `leaks/phmsa_texas.py --gdb <last year's GEOG 391 geodatabase>` run before the NADCON5 grids were installed (Oct 7) reproduces this file exactly. The default command (today's RRC lines and grids) gives the same 2,456 accidents and every column H5 reads; only `m_to_line` and `nearest_line_commodity` differ, and nothing reads them. The provenance JSON of the H5 rerun records its SHA-256. |
+| Made by | `spills/phmsa_texas.py` from the text file above: onshore Texas accidents with coordinates (2,456 of 6,009 per `spills/README.md`), names dropped. File date 2026-10-04. |
+| Read by | `analysis/h5_stage1_population.py` (`PHMSA`), `analysis/h5_stage2_test.py` (`PHMSA`), `spills/spills_since_2010.py`. |
+| Origin | Found Nov 28, 2026: `spills/phmsa_texas.py --gdb <last year's GEOG 391 geodatabase>` run before the NADCON5 grids were installed (Oct 7) reproduces this file exactly. The default command (today's RRC lines and grids) gives the same 2,456 accidents and every column H5 reads; only `m_to_line` and `nearest_line_commodity` differ, and nothing reads them. The provenance JSON of the H5 rerun records its SHA-256. |
 | Bytes | 1,241,088 |
 | SHA-256 | `dd9e89813c756458cb71b6b02ec3356f97712bc6f68f0d851dbb6745d71918c8` |
 
@@ -92,8 +92,8 @@ Note: `data\starter\pipelines_central_great_plains.gpkg` (9,293,824 bytes, file 
 
 | File | Made by | Bytes | SHA-256 |
 |---|---|---|---|
-| `data\statewide\spills_right_of_way_since_2010.gpkg` (file date 2026-10-10) | `leaks/spills_since_2010.py` | 135,168 | `5b896ec3a05cc292221f204aa72f189b976ba2b64fe0401596d26aa2a64b6040` |
-| `data\starter\spills_right_of_way_since_mid2018.gpkg` (the 83 spills S001-S083; file date 2026-10-05) | `leaks/figure_proposal.py` rules (not confirmed which script wrote this exact file) | 110,592 | `9457558291a73bc679a76857cf830ceed6ac59ac6f884614172f2dc201b7fdba` |
+| `data\statewide\spills_right_of_way_since_2010.gpkg` (file date 2026-10-10) | `spills/spills_since_2010.py` | 135,168 | `5b896ec3a05cc292221f204aa72f189b976ba2b64fe0401596d26aa2a64b6040` |
+| `data\starter\spills_right_of_way_since_mid2018.gpkg` (the 83 spills S001-S083; file date 2026-10-05) | `spills/figure_proposal.py` rules (not confirmed which script wrote this exact file) | 110,592 | `9457558291a73bc679a76857cf830ceed6ac59ac6f884614172f2dc201b7fdba` |
 | `data\starter\spills_right_of_way_since_mid2018.csv` | same | 9,972 | `c3823e75ac5d6ff6ed0f70f721088134f807d09f74045545755dcd9ae33ce0f7` |
 
 ### PHMSA gas transmission and gathering incident reports (spill recurrence notebooks 05 to 07 only)
@@ -150,7 +150,7 @@ Note: `data\starter\pipelines_central_great_plains.gpkg` (9,293,824 bytes, file 
 | Source | Where it came from | Local file | Bytes | SHA-256 |
 |---|---|---|---|---|
 | Carbon Mapper plumes, CH4, Texas box (-106.7, 25.8, -93.5, 36.6) | Carbon Mapper API `https://api.carbonmapper.org/api/v1/catalog/plumes/annotated` (`API` in `analysis/methane_plumes.py`; `analysis/methane_three_sources.py` reads the cache). Noncommercial use only; credit "Data by Carbon Mapper®". File date 2026-10-09. Download time not recorded. | `data\carbonmapper\plumes_texas_ch4.csv` | 1,520,274 | `4bc8105e3a6f2cd6f73f0ae8ae41233dec62f6d1c1b5b835bf600d6de156d980` |
-| Carbon Mapper plume pixel sizes | Same API, plume images read through GDAL (`pixel_m()` in `leaks/carbonmapper_pixel_size.py`). File date 2026-10-10. | `data\carbonmapper\plume_pixel_size.csv` | 514,780 | `07614186a15b02493efe31828f803635564fe5c481a2349ab634bd23617bf9e8` |
+| Carbon Mapper plume pixel sizes | Same API, plume images read through GDAL (`pixel_m()` in `analysis/carbonmapper_pixel_size.py`). File date 2026-10-10. | `data\carbonmapper\plume_pixel_size.csv` | 514,780 | `07614186a15b02493efe31828f803635564fe5c481a2349ab634bd23617bf9e8` |
 | NASA EMIT L2B methane plume complexes (table) | NASA Earthdata (CMR concept `C3242707413-LPCLOUD`, `EMIT_PLM` in `methane_three_sources.py`) through the `earthaccess` package (`emit_l2b()`). The table was built from the JSON files below. File date 2026-10-10. | `data\emit_plumes\emit_l2b_ch4plm_texas.csv` | 25,173 | `69f6395646d144e5078e7cbade6bba74a4081fe8cb0a28d9fd430d1f34b4ed58` |
 | EMIT plume metadata JSON | Same source, one `EMIT_L2B_CH4PLMMETA_*.json` per plume complex. 196 files in `data\emit_plumes\`, 2,433,083 bytes in all. Not hashed one by one. Combined fingerprint (SHA-256 of the sorted file names and each file's own SHA-256): `fe4193f16aa632cec0afc89d064e7681569387c573d3d812a611a242eef28c86`. | `data\emit_plumes\*.json` | 2,433,083 | see left |
 | Google/JPL MAPL-EMIT plumes | Earth Engine asset `projects/climate-and-sustainability/assets/ghg/emit/mapl_emit_plumes_v1_0` (`MAPL` in `methane_three_sources.py`). File date 2026-10-10. | `data\emit_plumes\mapl_emit_texas.csv` | 202,746 | `fc54bc74933a086ff9604ac2bb56486486684b79a53f3f97fb014e8b46014d39` |
@@ -167,7 +167,7 @@ Cite as:
 
 | Item | Detail |
 |---|---|
-| Source | RRC public map service, `https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1` (`LAYER` in `leaks/wells_near_plumes.py`). The script queries 2 km tiles (0.02 degrees) near the plumes, so this is not the full state well list. |
+| Source | RRC public map service, `https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1` (`LAYER` in `analysis/wells_near_plumes.py`). The script queries 2 km tiles (0.02 degrees) near the plumes, so this is not the full state well list. |
 | Downloaded | File date 2026-10-10. Exact time not recorded. |
 | Cite as | Railroad Commission of Texas. RRC Public Viewer, oil and gas wells (map service layer 1). Accessed October 10, 2026 (file date; not confirmed). |
 
@@ -247,7 +247,7 @@ download times are not recorded.
 
 ## Gaps (what is not confirmed)
 
-1. (Settled Nov 28 for every use in the repo: `leaks/phmsa_texas.py` on the PHMSA text file gives the same 2,456 reports, points and 20 of 22 columns; `m_to_line` and `nearest_line_commodity` differ because the saved copy was measured against last year's GEOG 391 lines (the pre-Oct 21 default, now `--gdb`). H5 reads neither, and H5 stage 1 on the rebuilt file is byte-identical.)
+1. (Settled Nov 28 for every use in the repo: `spills/phmsa_texas.py` on the PHMSA text file gives the same 2,456 reports, points and 20 of 22 columns; `m_to_line` and `nearest_line_commodity` differ because the saved copy was measured against last year's GEOG 391 lines (the pre-Oct 21 default, now `--gdb`). H5 reads neither, and H5 stage 1 on the rebuilt file is byte-identical.)
 2. PHMSA text file: the README says downloaded Oct 4 and updated Sep 3, but the file date is Aug 31. Not confirmed which is right.
 3. `data\starter\pipelines_central_great_plains.gpkg` and `data\starter\ecoregions.gpkg`: origin not recorded.
 4. `data\starter\spills_right_of_way_since_mid2018.*`: which script wrote the exact file is not confirmed.

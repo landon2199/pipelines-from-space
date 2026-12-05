@@ -1,6 +1,6 @@
-# Reported pipeline leaks in Texas
+# Reported pipeline spills in Texas
 
-Last year's project asked whether vegetation can reveal pipeline leaks but used no leak records.
+Last year's project asked whether vegetation can reveal pipeline leaks but used no spill records.
 This folder adds them: PHMSA's hazardous liquid accident reports, checked against the Railroad
 Commission's pipeline lines.
 
@@ -9,6 +9,7 @@ Commission's pipeline lines.
 | File | What it does |
 |---|---|
 | `phmsa_texas.py` | Reads PHMSA's accident table, keeps onshore Texas accidents with coordinates, measures the distance to the nearest Railroad Commission line, adds the ecoregion, and writes the summaries in `results/` |
+| `spills_since_2010.py` | Builds the list of right-of-way spills since 2010 (crude oil or refined products, 5 barrels or more) that the spill tests use, with the same rules as the Sentinel-2 list |
 | `figure_proposal.py` | Draws Figure 1 of the revised proposal: the spills on a map of this year's Railroad Commission lines, the ten 50 m bands of one real sampled segment, and one spill with its same-line comparison spots (all to scale) |
 | `results/` | Counts by year, commodity, part of the system, location type, ecoregion and cause, and a summary of how many accidents sit near a mapped line |
 
@@ -41,3 +42,10 @@ nothing personal is written to `results/`. The accident points go to `outputs/` 
   yet checked.
 - A reported location is where the operator said the release was; check a few against imagery
   before trusting all of them.
+
+## Notes
+
+- This folder was called `leaks/` until Dec 5, 2026. The frozen test rules in `audit/freeze/` were written
+  before the rename and still say `leaks/`; they are kept unchanged because their SHA-256 checksums are recorded.
+- The two methane helpers that used to sit here (`carbonmapper_pixel_size.py`, `wells_near_plumes.py`) are now in
+  `analysis/` with the other methane scripts.

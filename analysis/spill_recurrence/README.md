@@ -60,7 +60,7 @@ Inputs, all inside the project folder (not in this repository):
 | PHMSA hazardous liquid accidents, Jan 2010 on | `data/phmsa/accident_hazardous_liquid_jan2010_present.txt` | PHMSA distribution, transmission and gathering, LNG, and liquid accident and incident data |
 | PHMSA gas transmission and gathering incidents, Jan 2010 on | `data/phmsa/incident_gas_transmission_gathering_jan2010_present/` | the same PHMSA page |
 | EPA Level III ecoregions of Texas | `data/statewide/ecoregions_epa_l3_texas.gpkg` | US EPA |
-| Spills on the right of way | `data/statewide/spills_right_of_way_since_2010.gpkg` | made by `leaks/` |
+| Spills on the right of way | `data/statewide/spills_right_of_way_since_2010.gpkg` | made by `spills/` |
 | The project's 172 spill events | `outputs/agent/spill_events.parquet` | made by `analysis/agent_tables.py` |
 
 `RAW_INPUTS.md` at the repository root says where each raw file was downloaded and when.

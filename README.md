@@ -9,7 +9,7 @@
 
 ![Map of Texas in 10 km hexagons: red where land within 50 m of pipelines is less green than matched land nearby, blue where it is greener; strongest in South Texas, along the Edwards Plateau and in East Texas](docs/images/hero_map.png)
 
-Every mapped Texas Railroad Commission pipeline (586,000 km) was cut into 1 km segments. For each segment, the
+The Texas Railroad Commission's mapped pipelines (586,000 km) were cut into 1 km segments. For each segment, the
 greenness (NDVI) of the land within 50 m of the pipe is compared with similar land 500 to 1,000 m away that has no
 pipeline nearby, in every spring from 2008 to 2026: Landsat for 2008 to 2017, Sentinel-2 for 2018 to 2026, measured in
 Google Earth Engine and analysed in Python.
@@ -24,7 +24,7 @@ GEOG 392/676 GIS Programming, Group 10, Texas A&M University, fall 2026. Reposit
 | **Every spring** | Less green in **19 of 19 springs**, 2008-2026 |
 | **By region** | From 0.75% (Texas Blackland Prairies) to **5.48%** (Southern Texas Plains) |
 | **Shared corridors** | Where several pipelines share a corridor the gap is about twice that of a lone pipe (2.81% against 1.32%) |
-| **Spill sites** | At the 18 spill sites on natural land that could be tested in Sentinel-2 (of 82 spill events in 2018-2026), greenness fell more than at matched spots on the same pipeline in the first spring after: 9.6% for the typical site (median), 19.4% on average (an association: clean-up and digging change the ground too). Adding satellite data did not clearly improve a model that predicts where spills happen |
+| **Spill sites** | At the 18 spill sites on natural land that could be tested in Sentinel-2 (of 82 spill events in 2018-2026), greenness fell more than at matched spots on the same pipeline the spring after: **9.6%** at the typical site, 19.4% on average. Clean-up and digging change the ground too, so this is an association. Satellite data did not clearly improve a model that predicts where spills happen |
 
 These are first results from a student project. They describe associations, not causes: a greenness gap is not
 evidence of a leak. The intervals resample whole pipeline systems or 25 km blocks of ground, whichever is wider,
@@ -65,7 +65,7 @@ flowchart LR
 
 No Earth Engine account and no project data needed:
 
-```
+```shell
 git clone https://github.com/landon2199/pipelines-from-space.git
 cd pipelines-from-space
 python -m venv .venv
@@ -75,29 +75,46 @@ python -m pytest tests
 python publish/charts/readme_figures.py --out my_figures
 ```
 
+On Windows, if PowerShell says running scripts is disabled when you activate, run
+`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in that window first (it lasts only until the window
+closes).
+
 The tests run on small fixtures and on the public result files in [`release-data/`](release-data/README.md)
 (statewide and ecoregion tables, every spring, 10 km hexagons, counties, spill events). The last command redraws the
 map and charts above from those files. To explore the results on a map, see [`publish/webmap/`](publish/webmap/README.md).
 
 ## What is in the repository
 
+**The main steps, in order**
+
+| Step | Folder | What it does |
+|---|---|---|
+| 1 | `prep/` | Downloads the Railroad Commission's county pipeline files and merges them into one statewide layer |
+| 2 | `zones/` | Cuts every line into 1 km segments, draws the strips beside the pipe and the comparison ring, and places the spill sites |
+| 3 | `extract/` | Measures greenness in Google Earth Engine, one image per spring (needs an Earth Engine account) |
+| 4 | `analysis/` | Turns the measurements into results: the headline, the spill tests, hot spots and checks. Start with its [guide](analysis/README.md) |
+| 5 | `publish/` | Builds the GIS database, the web map, the StoryMap and dashboard, and the charts and imagery |
+
+`spills/` prepares the PHMSA spill reports that steps 2 and 4 use.
+
+**Extras**
+
 | Folder | What it holds |
 |---|---|
-| `prep/` | Download the Railroad Commission county pipeline files and merge them into one statewide layer |
-| `zones/` | 1 km segments with stable IDs, the bands and comparison rings, the statewide sample, spill sites, Earth Engine upload |
-| `extract/` | The Earth Engine measurements, spring by spring |
-| `analysis/` | Corridor and spill statistics with 95% intervals, hot spots, land cover, people near pipelines, explorations |
-| `analysis/spill_recurrence/` | Side study of PHMSA spill reports: corrosion models, Knox test, where spills recur (notebooks, figures, tables) |
-| `leaks/` | PHMSA spill reports matched to the pipeline layer |
-| `agent/` | An MCP server whose checked tools answer questions about the results, and a local "ask the map" dashboard |
-| `geoai/` | GeoAI prototypes, such as finding the cleared right-of-way in aerial photos with SAM 2 |
-| `discovery/` | Look-alike places with Google's Satellite Embedding, and structured reading of spill narratives |
-| `publish/` | The GIS database, web map, StoryMap and dashboard builders, presentation charts and imagery |
-| `release-data/` | Small public result files (CC BY 4.0) |
-| `common/` | Shared helpers: project folder setting, weighted medians and bootstraps, ring labels |
-| `tests/` | Fixtures and tests that pin the shared helpers, the headline numbers and the release data |
-| `audit/` | The audit of an earlier (2025) version of this analysis, and the frozen test rules with their SHA-256 |
-| `legacy-2025/` | The 2025 Earth Engine script and notebook, kept for comparison |
+| `agent/` | Ask questions about the results in plain English: an MCP server with checked tools, and a local dashboard |
+| `discovery/` | Look-alike places with Google's Satellite Embedding, and structured reading of spill report narratives |
+| `geoai/` | A prototype that finds the cleared right-of-way in aerial photos with AI (SAM 2) |
+| `legacy-2025/` | Last year's version of this project, kept for comparison |
+| `audit/` | The audit of last year's analysis, and the spill test rules frozen before the results were read |
+
+**Support**
+
+| Folder | What it holds |
+|---|---|
+| `common/` | Shared code the scripts use: the project folder setting, weighted medians, bootstraps |
+| `tests/` | Automatic checks of the shared code, the headline numbers and the public result files |
+| `release-data/` | Small public result files (CC BY 4.0) that the five-minute demo uses |
+| `docs/` | Images for this page |
 
 ## Requirements
 
@@ -114,102 +131,57 @@ Some parts need software that pip does not install:
 - **PDAL** (conda-forge), for the 3D lidar scene.
 - **samgeo** (segment-geospatial), in its own environment, for `geoai/`.
 
-## Running the analysis
+## Running the full analysis
 
-Raw downloads and large outputs are not in the repository. The scripts read and write one **project folder** that holds
-`data/` and `outputs/`. Tell the scripts where it is:
+Raw downloads and large outputs are not in the repository. The scripts read and write one **project folder** that
+holds `data/` and `outputs/`. Tell the scripts where it is (or set the `GEOG392_PROJECT` environment variable):
 
-```
+```shell
 python -m common.config --set "path/to/your/projects"
 python -m common.config
 ```
 
-(or set the `GEOG392_PROJECT` environment variable). To use your own Earth Engine project, set `GEOG392_EE_PROJECT`
-(the Code Editor scripts `extract/view_in_code_editor.js` and `legacy-2025/` name the project inside the file).
+To use your own Earth Engine project, set `GEOG392_EE_PROJECT` (the Code Editor scripts
+`extract/view_in_code_editor.js` and `legacy-2025/` name the project inside the file).
 
-- [`RAW_INPUTS.md`](RAW_INPUTS.md) gives each raw file's source and checksum.
-- [`RUN_ORDER.md`](RUN_ORDER.md) gives the order to run the scripts in. There is no single run-all script. On Nov 28, 2026 every
-  step except the Earth Engine exports (run once, in October) was rerun from this repository on a clean slate and
-  compared with the saved results: the zones, the census and headline, the spill tests H2-H5, the Project database,
-  the later analyses, the people analysis and the StoryMap figures all rebuild, and RUN_ORDER.md explains each
-  difference. The RRC pipeline lines change twice a week, so the saved Oct 6 copy is the recorded starting point.
-- The map data (step 5.1, `publish/map_data.py`) and the Project database built from it (step 5.2,
-  `publish/project_database.py`) are rebuilt from saved results, with no Earth Engine work. On Nov 27, 2026 the map
-  data script was run from this repository against the project data: all six layers matched the dataset the project
-  used, row for row and value for value.
-- The three outside inputs of the people analysis (`analysis/people/`) are rebuilt from public downloads by
-  `prep/people_inputs.py` (`parcels`, `values`, `flood`): parcel outlines and appraisal values from the TxGIO StratMap
-  Land Parcels 2026 statewide file (CC0), and flood zones from FEMA's public National Flood Hazard Layer service for
-  Texas. Owner and mailing fields are never read. Statewide it needs about 11 GB of downloads, about 90 minutes (mostly
-  FEMA's server) and at most 28 GB of disk, so point `--raw` and `--out` at a folder that is not synced to the cloud.
-  If TxGIO's server refuses the script, it prints the file's address: download it in a browser and rerun with
-  `--no-download`. Checked on Nov 27, 2026 against the copies used for the Nov 20 results: parcel values identical in
-  all 14,279,876 rows; outlines 99.9% identical; the flood class the people scripts give each of the 296,191 measured segments differs at 6 (FEMA's
-  service has changed since; at the segment midpoints alone 99.5% agree). `GEOG392_PARCELS`, `GEOG392_PARCEL_VALUES` and `GEOG392_FLOOD` point the people scripts
-  at the three files. Where several parcels are stacked with identical outlines, the midpoint keeps the one with the
-  smallest (county, prop_id) (fixed Nov 28, 2026; the Nov 20 run kept whichever the join returned first). On Nov 28 the
-  whole people chain was rerun: the old script on the Nov 20 inputs gives all 29 saved files; with the fix, the parcel
-  picked changes at 7,538 midpoints and only the land-value tests move (for example lowest minus highest fifth, same
-  pipeline system and ecoregion, +0.43 [-0.51, +1.27] became +0.32 [-0.55, +1.23]; every land-value interval still
-  includes zero); two builds from the public inputs are identical and give the same numbers. `GEOG392_BLOCKS` (2020 census blocks)
-  and `GEOG392_COUNTRIES` (Natural Earth countries, for one map) can point to those downloads.
+- [`RUN_ORDER.md`](RUN_ORDER.md) lists every step in order, with its command, inputs, outputs and the check it passed.
+  There is no single run-all script.
+- [`RAW_INPUTS.md`](RAW_INPUTS.md) gives each raw file's source and SHA-256 checksum.
+- The Railroad Commission updates its pipeline lines twice a week, so the saved copy of Oct 6, 2026 (checksum in
+  RAW_INPUTS.md) is the recorded starting point.
+- The people analysis (`analysis/people/`) rebuilds its parcel and flood inputs from public downloads with
+  `prep/people_inputs.py`; owner and mailing fields are never read. Statewide it needs about 11 GB of downloads and
+  up to 28 GB of disk, so point `--raw` and `--out` at a folder that is not synced to the cloud. If TxGIO's server
+  refuses the script, it prints the file's address: download it in a browser and rerun with `--no-download`.
+  `GEOG392_PARCELS`, `GEOG392_PARCEL_VALUES` and `GEOG392_FLOOD` point the people scripts at the three files. FEMA's
+  flood service has changed since the Nov 20 run, so the flood class differs at 6 of the 296,191 segments.
+- The StoryMap scripts (`publish/storymap/`) update the author's ArcGIS Online items unless `GEOG392_WEBMAP_ID`,
+  `GEOG392_WEBSCENE_ID`, `GEOG392_DASHBOARD_ID` and `GEOG392_PORTAL_URL` point to your own. The story text is not
+  included.
 - Two parts of the spill recurrence study need the larger v3 zones; see its
-  [README](analysis/spill_recurrence/README.md).
-- The scripts in `publish/storymap/` update specific ArcGIS Online items owned by the author. To use them with your own items, set `GEOG392_WEBMAP_ID`, `GEOG392_WEBSCENE_ID`, `GEOG392_DASHBOARD_ID` and `GEOG392_PORTAL_URL` (the defaults are the author's items). The story text itself is not in the repository.
-- The web map page's data files are built by `publish/webmap/build_data.py` from the Project database; see its
-  [README](publish/webmap/README.md).
-- The presentation charts (`publish/charts/`), the GIS Day imagery (`publish/imagery/`), the hexagon hot spots
-  (`analysis/hexagon_hot_spots.py`), the land-cover class test (`analysis/landcover_*.py`), the Oct 25 exploration
-  (`analysis/exploration/`) and the two index explorations (`analysis/indices_*.py`) are all in RUN_ORDER.md.
-- Two inputs were gathered or typed by hand, so no code can rebuild them; they are kept as recorded files with their
-  sources in [`analysis/exploration/inputs/`](analysis/exploration/inputs/README.md): pipeline in-service dates
-  (with a source link per row) and observations typed after looking at aerial photos.
+  [README](analysis/spill_recurrence/README.md). The web map's data files are built by `publish/webmap/build_data.py`;
+  see its [README](publish/webmap/README.md).
+- Inputs gathered by hand, which no code can rebuild, are kept as recorded files: pipeline in-service dates with a
+  source link per row and observations from aerial photos ([`analysis/exploration/inputs/`](analysis/exploration/inputs/README.md)),
+  the photo check answers (`discovery/inputs/`) and the frozen test rules (`audit/freeze/`).
 
-### Reproducibility
+## Reproducibility
 
-The 95% intervals come from bootstraps (`common/stats.py`) and the spill tests from reshuffles, with fixed seeds set
-by the calling scripts. A fixed seed gives the same interval only if rows arrive in the same order; point estimates do not depend
-on the seed. `audit/freeze/` holds the test rules that were frozen before the results were read, with their SHA-256.
-
-This repository is a release copy of the development repository. Some comments and run notes mention working documents
-(plans and audit logs) that are not included. The scripts added last (`publish/storymap/`, `analysis/people/`,
-`analysis/greener_hexagons/`, `analysis/emerging_hot_spots.py`) had their file paths made portable for this release and
-were rerun on the data on Nov 28, 2026 (below).
-
-**Checked against the saved results on Nov 27, 2026.** Every number and figure in the GIS Day talk (Nov 17, 2026)
-was traced to its source, and each script behind them was rerun from this repository and compared with the saved
-output (each script's docstring and RUN_ORDER.md give the details):
-
-- the map data (all six layers equal), `headline_D50/sharing.csv` (equal), the web map files (equal content; only file
-  spacing differs);
-- the hexagon hot spots (444 hot and 141 cold hexagons and every sensitivity count equal; pinned by a test that runs
-  on `release-data/`);
-- the land-cover class table and test (equal), the presentation chart values and images (equal);
-- the Oct 25 exploration, sections A to E, H and I (every computed table equal, including the reweighted 1.69% and
-  the census-tract poverty and age estimates);
-- both index explorations (equal, except two covariate columns of one file that depend on a spill table corrected after
-  that run; the earlier table reproduces them);
-- the GIS Day imagery (the lidar profile equal from Planetary Computer; the Sentinel-2 and aerial photo panels equal
-  through Earth Engine, `--source ee`, and close through the no-account Planetary Computer route).
-
-**Rerun on a clean slate on Nov 28, 2026.** Everything after the Earth Engine exports was rebuilt in empty sandbox
-folders from the raw inputs and the saved exports, in the order of RUN_ORDER.md:
-
-- zones: all 11 ecoregion files identical, so every segment and zone ID matches the exports; the sample, the
-  supplement and the spill sites identical;
-- the census table (296,191 segments, byte-identical) and the headline, 1.76% [1.61, 1.94] on 292,989 segments;
-- the spill tests H2 to H5, spill events, series and detectors: every computed file identical, H5's frozen hashes
-  pass;
-- the Project database, the hot spots by spring, emerging hot spots, greener hexagons, the MCP server tables and
-  the StoryMap figures: identical, except that the 3D scene's point thinning is not repeatable (about 0.01% of
-  points) and the Texas hill shading differs slightly;
-- the people analysis: the Nov 20 files are reproduced, and the stacked-parcel fix changes only the land-value
-  tests, none of which finds a difference before or after;
-- a fresh conda environment from `environment-geog392-geoai.yml` passes the tests.
-
-Hand-made inputs that no code can rebuild are kept as recorded files: pipeline in-service dates and photo
-observations (`analysis/exploration/inputs/`), the photo check answers (`discovery/inputs/`) and the frozen test
-rules (`audit/freeze/`).
+- **Clean-slate rerun, Nov 28, 2026.** Every step after the Earth Engine exports (run once, in October 2026) was
+  rebuilt from this repository in empty folders and compared with the saved results. The zones, the census table
+  (296,191 segments), the headline (1.76% [1.61, 1.94]), the spill tests H2 to H5, the Project database, the later
+  analyses and the StoryMap figures came out identical. Three known differences are explained in RUN_ORDER.md: the 3D
+  lidar scene's point thinning is not repeatable (about 0.01% of points), the Texas hill shading differs slightly, and
+  a fix to how stacked parcels are picked moves only the land-value tests, none of which finds a difference before
+  or after.
+- **GIS Day check, Nov 27, 2026.** Every number and figure in the GIS Day talk (Nov 17, 2026) was traced to a script
+  in this repository, rerun and compared with the saved output.
+- **Seeds.** The bootstraps (`common/stats.py`) and the spill reshuffles use fixed seeds set by the calling scripts.
+  The same seed gives the same interval only if rows arrive in the same order; point estimates do not depend on it.
+- **Frozen rules.** The spill test rules were frozen before the results were read; `audit/freeze/` holds them with
+  their SHA-256.
+- **Release copy.** This repository is a release copy of the development repository. Some comments and run notes
+  mention working documents (plans and audit logs) that are not included.
 
 ## AI use
 

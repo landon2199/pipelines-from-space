@@ -1,6 +1,6 @@
 """Plan D30: the spill test back to 2010 with Landsat 5, 7, 8 and 9 (springs 2008-2026).
 
-The same steps as spills.py (Sentinel-2, mid-2018 on), on the 2010+ spill list (leaks/spills_since_2010.py; 170 spills
+The same steps as spills.py (Sentinel-2, mid-2018 on), on the 2010+ spill list (spills/spills_since_2010.py; 170 spills
 on a line within 100 m, outputs/zones/statewide/spills_2010.gpkg) measured in Landsat Collection 2 surface reflectance,
 with TM and ETM+ harmonized to OLI (Roy et al. 2016; extract/part2.py):
   - indices NDVI, NDMI, SAVI, MNDWI and BSI. Landsat has no red-edge band, so NDRE and S2REP can't be measured; every

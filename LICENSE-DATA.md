@@ -1,7 +1,7 @@
 # License for figures and result tables
 
 The figures and result tables in this repository (for example under `analysis/spill_recurrence/figures/`,
-`analysis/spill_recurrence/results/`, `audit/results/` and `leaks/results/`, and the figures and tables saved inside the
+`analysis/spill_recurrence/results/`, `audit/results/` and `spills/results/`, and the figures and tables saved inside the
 notebooks) are licensed under the
 [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 

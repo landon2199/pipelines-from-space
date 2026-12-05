@@ -13,15 +13,15 @@ Download the zip by hand (the site blocks scripts): https://www.phmsa.dot.gov/da
 pipeline/distribution-transmission-gathering-lng-and-liquid-accident-and-incident-data, the link
 "Hazardous Liquid Accident Data - January 2010 to present (ZIP)". Unzip it into data/phmsa/, then:
 
-    python leaks/phmsa_texas.py
+    python spills/phmsa_texas.py
 
 Lines and ecoregions are the project's own (common.config): the statewide Railroad Commission lines
 (data/statewide/pipelines_texas_rrc_20261006.gpkg, exact repeats left out) and the EPA Level III
 ecoregions (data/statewide/ecoregions_epa_l3_texas.gpkg). Until Oct 21, 2026 it read last year's GEOG 391
 layers (pipe235_merge_final_250 and ECOREGIONSWGS1984); --gdb still reads those, to repeat an old run.
-Writes small summary tables to leaks/results/ and the Texas accident points, without any personal names,
+Writes small summary tables to spills/results/ and the Texas accident points, without any personal names,
 to outputs/phmsa_texas_accidents.gpkg (ignored by Git), both in this code folder wherever it is run from;
-leaks/spills_since_2010.py and leaks/figure_proposal.py read that file.
+spills/spills_since_2010.py and spills/figure_proposal.py read that file.
 """
 
 import argparse
@@ -73,7 +73,7 @@ def main():
     ap.add_argument(
         "--gdb", help="legacy: last year's GEOG 391 geodatabase (pipe235_merge_final_250, ECOREGIONSWGS1984)"
     )
-    ap.add_argument("--out", type=Path, default=CODE / "leaks" / "results")
+    ap.add_argument("--out", type=Path, default=CODE / "spills" / "results")
     ap.add_argument("--points", type=Path, default=CODE / "outputs" / "phmsa_texas_accidents.gpkg")
     args = ap.parse_args()
     out = args.out

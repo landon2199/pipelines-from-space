@@ -40,7 +40,7 @@ def build_table(OUT):
     """STEP 1 of run_log_H4.txt: the H4 spill table (one row per spill) and every drop counted. No slope is fitted."""
     S2_START = pd.Timestamp(
         "2018-06-01"
-    )  # "mid-2018": the Sentinel-2 spill record (spills_statewide) starts here (leaks/figure_proposal.py S2_START);
+    )  # "mid-2018": the Sentinel-2 spill record (spills_statewide) starts here (spills/figure_proposal.py S2_START);
     # first draft used spills_landsat.S2_START (2018-05-01, the first spring), which left S084/S085 (May 2018) in neither sensor
     SPRING0 = "03-01"  # spills.SPRING start; first spring wholly after a spill
     MERGE_M = 50  # spills.MERGE_M
