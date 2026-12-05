@@ -24,7 +24,7 @@ GEOG 392/676 GIS Programming, Group 10, Texas A&M University, fall 2026. Reposit
 | **Every spring** | Less green in **19 of 19 springs**, 2008-2026 |
 | **By region** | From 0.75% (Texas Blackland Prairies) to **5.48%** (Southern Texas Plains) |
 | **Shared corridors** | Where several pipelines share a corridor the gap is about twice that of a lone pipe (2.81% against 1.32%) |
-| **Spill sites** | Most reported spill sites show a change in greenness after the spill (an association: clean-up and digging change the ground too); adding satellite data did not improve a model that predicts where spills happen |
+| **Spill sites** | At the 18 spill sites on natural land that could be tested in Sentinel-2 (of 82 spill events in 2018-2026), greenness fell more than at matched spots on the same pipeline in the first spring after: 9.6% for the typical site (median), 19.4% on average (an association: clean-up and digging change the ground too). Adding satellite data did not clearly improve a model that predicts where spills happen |
 
 These are first results from a student project. They describe associations, not causes: a greenness gap is not
 evidence of a leak. The intervals resample whole pipeline systems or 25 km blocks of ground, whichever is wider,
@@ -210,6 +210,11 @@ folders from the raw inputs and the saved exports, in the order of RUN_ORDER.md:
 Hand-made inputs that no code can rebuild are kept as recorded files: pipeline in-service dates and photo
 observations (`analysis/exploration/inputs/`), the photo check answers (`discovery/inputs/`) and the frozen test
 rules (`audit/freeze/`).
+
+## AI use
+
+Claude (Anthropic), used through Claude Code, helped write, test and document the code in this repository. Landon
+Melesky led the project and made the method decisions.
 
 ## License
 
